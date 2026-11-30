@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="bg_hero8svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091e36"/>
+      <stop offset="100%" stop-color="#1c6fb8"/>
+    </linearGradient>
+    <radialGradient id="g_hero8svg_0" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#5fd8ff"/>
+      <stop offset="100%" stop-color="#091e36" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g_hero8svg_1" cx="40%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#a9f5e2"/>
+      <stop offset="100%" stop-color="#1c6fb8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur_hero8svg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="grain_hero8svg">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg_hero8svg)"/>
+  <ellipse cx="387" cy="603" rx="245" ry="225" transform="rotate(27 387 603)" fill="url(#g_hero8svg_0)" opacity="0.65" filter="url(#blur_hero8svg)"/>
+<circle cx="338" cy="546.75" r="110" fill="#5fd8ff" opacity="0.22" filter="url(#blur_hero8svg)"/>
+<ellipse cx="208" cy="325" rx="178" ry="208" transform="rotate(154 208 325)" fill="url(#g_hero8svg_1)" opacity="0.85" filter="url(#blur_hero8svg)"/>
+<circle cx="172.4" cy="273" r="80" fill="#a9f5e2" opacity="0.22" filter="url(#blur_hero8svg)"/>
+<ellipse cx="393" cy="382" rx="203" ry="201" transform="rotate(236 393 382)" fill="url(#g_hero8svg_0)" opacity="0.77" filter="url(#blur_hero8svg)"/>
+<circle cx="352.4" cy="331.75" r="91" fill="#ffffff" opacity="0.22" filter="url(#blur_hero8svg)"/>
+<ellipse cx="225" cy="337" rx="134" ry="154" transform="rotate(77 225 337)" fill="url(#g_hero8svg_1)" opacity="0.76" filter="url(#blur_hero8svg)"/>
+<circle cx="198.2" cy="298.5" r="60" fill="#5fd8ff" opacity="0.22" filter="url(#blur_hero8svg)"/>
+
+  <path d="M -20 616 C 198 25, 396 47, 620 503" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.29"/>
+<path d="M -20 233 C 198 749, 396 72, 620 322" fill="none" stroke="#ffffff" stroke-width="2.3" opacity="0.30"/>
+<path d="M -20 482 C 198 157, 396 183, 620 666" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.19"/>
+<path d="M -20 473 C 198 93, 396 422, 620 226" fill="none" stroke="#ffffff" stroke-width="2.8" opacity="0.40"/>
+<path d="M -20 474 C 198 543, 396 29, 620 237" fill="none" stroke="#ffffff" stroke-width="3.1" opacity="0.29"/>
+
+  <rect width="600" height="800" fill="url(#bg_hero8svg)" opacity="0.15"/>
+  <rect width="600" height="800" filter="url(#grain_hero8svg)"/>
+</svg>

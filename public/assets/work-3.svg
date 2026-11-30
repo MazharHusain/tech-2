@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg_work3svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#260a10"/>
+      <stop offset="100%" stop-color="#c22a3e"/>
+    </linearGradient>
+    <radialGradient id="g_work3svg_0" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffb1cd"/>
+      <stop offset="55%" stop-color="#ff8a63"/>
+      <stop offset="100%" stop-color="#260a10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g_work3svg_1" cx="40%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#ffc233"/>
+      <stop offset="100%" stop-color="#c22a3e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur_work3svg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <filter id="grain_work3svg">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg_work3svg)"/>
+  <ellipse cx="164" cy="639" rx="206" ry="240" transform="rotate(191 164 639)" fill="url(#g_work3svg_0)" opacity="0.70" filter="url(#blur_work3svg)"/>
+<circle cx="122.8" cy="579" r="93" fill="#ff8a63" opacity="0.22" filter="url(#blur_work3svg)"/>
+<ellipse cx="543" cy="418" rx="218" ry="182" transform="rotate(242 543 418)" fill="url(#g_work3svg_1)" opacity="0.75" filter="url(#blur_work3svg)"/>
+<circle cx="499.4" cy="372.5" r="98" fill="#ffc233" opacity="0.22" filter="url(#blur_work3svg)"/>
+<ellipse cx="372" cy="536" rx="355" ry="340" transform="rotate(272 372 536)" fill="url(#g_work3svg_0)" opacity="0.64" filter="url(#blur_work3svg)"/>
+<circle cx="301" cy="451" r="160" fill="#ffb1cd" opacity="0.22" filter="url(#blur_work3svg)"/>
+<ellipse cx="219" cy="461" rx="191" ry="196" transform="rotate(324 219 461)" fill="url(#g_work3svg_1)" opacity="0.75" filter="url(#blur_work3svg)"/>
+<circle cx="180.8" cy="412" r="86" fill="#ff8a63" opacity="0.22" filter="url(#blur_work3svg)"/>
+
+  <path d="M -20 633 C 264 685, 528 127, 820 241" fill="none" stroke="#ffb1cd" stroke-width="2.3" opacity="0.27"/>
+<path d="M -20 348 C 264 741, 528 131, 820 561" fill="none" stroke="#ffb1cd" stroke-width="1.7" opacity="0.42"/>
+<path d="M -20 436 C 264 209, 528 791, 820 189" fill="none" stroke="#ffb1cd" stroke-width="3.3" opacity="0.38"/>
+<path d="M -20 569 C 264 144, 528 171, 820 549" fill="none" stroke="#ffb1cd" stroke-width="2.7" opacity="0.37"/>
+<path d="M -20 89 C 264 189, 528 562, 820 166" fill="none" stroke="#ffb1cd" stroke-width="2.0" opacity="0.32"/>
+
+  <rect width="800" height="800" fill="url(#bg_work3svg)" opacity="0.15"/>
+  <rect width="800" height="800" filter="url(#grain_work3svg)"/>
+</svg>

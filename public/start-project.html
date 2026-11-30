@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start a Project — Indus Technologies</title>
+  <meta name="description" content="Start your next project with Indus Technologies — AI, software, web and mobile development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .sp-wrap {
+      padding-top: var(--rail);
+    }
+    .sp-hero {
+      position: relative;
+      padding-block: clamp(64px, 10vw, 130px) clamp(48px, 7vw, 96px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sp-hero .shell
+    {
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sp-hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 55% at 68% 30%, rgba(59, 73, 228, 0.12) 0%, transparent 72%),
+        radial-gradient(ellipse 44% 36% at 12% 80%, rgba(251, 55, 50, 0.07) 0%, transparent 65%);
+    }
+
+    .sp-hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1em;
+      margin-bottom: clamp(18px, 2.6vw, 36px);
+      justify-content: center;
+    }
+
+    .sp-hero-eyebrow::after {
+      content: none;
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: var(--line-2);
+    }
+
+    .sp-hero-h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 6.4vw, 5.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--bone);
+      max-width: 16ch;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .sp-hero-h1 em {
+      font-style: normal;
+      color: var(--signal);
+    }
+
+    .sp-hero-body {
+      margin-top: clamp(24px, 3.4vw, 46px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(24px, 3vw, 48px);
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-top: clamp(20px, 2.8vw, 36px);
+      justify-items: center;
+      max-width: 640px;
+    }
+
+    .sp-hero-body .mono-sm 
+    {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 720px) {
+      .sp-hero-body { grid-template-columns: 1fr; }
+    }
+    .sp-form {
+      padding-block: clamp(36px, 5vw, 64px);
+    }
+
+    .sp-cards {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(18px, 2.2vw, 28px);
+      max-width: 620px;
+      margin-inline: auto;
+    }
+
+    .sp-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 60%), var(--panel);
+      padding: clamp(18px, 2.4vw, 32px);
+      overflow: hidden;
+      box-shadow: 0 32px 72px -28px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.45s var(--e-soft);
+      width: 100%;
+    }
+
+    .sp-card::after {
+      content: '';
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      pointer-events: none;
+    }
+
+    .sp-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .sp-section {
+      padding-block: clamp(16px, 2vw, 28px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sp-card .sp-section:first-child { padding-top: 0; }
+
+    .sp-section:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .sp-section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(10px, 1.2vw, 18px);
+      margin-bottom: clamp(12px, 1.6vw, 20px);
+      justify-content: center;
+      text-align: center;
+    }
+
+    .sp-section-num {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.74vw, 11.5px);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--signal);
+      white-space: nowrap;
+      padding-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .sp-section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.05rem, 1.4vw, 1rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--bone);
+      text-align: center;
+    }
+    .sp-select option {
+      background: var(--panel-2);
+      color: var(--bone);
+    }
+
+    .sp-select option[value=''] { color: var(--dim); }
+    .sp-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em;
+      margin-top: clamp(12px, 1.4vw, 18px);
+      justify-content: center;
+    }
+
+    .sp-tag-list:empty { display: none; }
+    .sp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65em;
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.74vw, 11.5px);
+      letter-spacing: 0.04em;
+      color: var(--bone);
+      background: rgba(59, 73, 228, 0.16);
+      border: 1px solid rgba(59, 73, 228, 0.55);
+      border-radius: 999px;
+      padding: 0.5em 0.7em 0.5em 1em;
+    }
+
+    .sp-tag-remove {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--bone);
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s var(--e-soft), border-color 0.25s var(--e-soft);
+    }
+
+    .sp-tag-remove:hover {
+      background: var(--signal);
+      border-color: var(--signal);
+    }
+    .sp-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(10px, 1.2vw, 16px);
+      justify-items: center;
+    }
+
+    .sp-fields .sp-field--full { grid-column: 1 / -1; }
+    @media (max-width: 640px) {
+      .sp-fields { grid-template-columns: 1fr; }
+      .sp-fields .sp-field--full { grid-column: 1; }
+    }
+    .sp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 100%;
+    }
+    .sp-label {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.72vw, 11px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone);
+      text-align: center;
+    }
+
+    .sp-label span
+    {
+      color: var(--bone);
+    }
+    .sp-label .req {
+      color: var(--signal);
+      margin-left: 3px;
+    }
+    .sp-input,
+    .sp-textarea,
+    .sp-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      color: var(--bone);
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 0.9vw, 13.5px);
+      padding: 0.85em 1.1em;
+      outline: none;
+      transition: border-color 0.3s var(--e-soft), background 0.3s var(--e-soft), box-shadow 0.3s;
+      resize: none;
+      appearance: none;
+      text-align: center;
+    }
+    .sp-select {
+      appearance: none;
+      -webkit-appearance: none;
+      color-scheme: dark;
+      cursor: pointer;
+      padding-right: 2.8em;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238e8e95' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.1em center;
+      background-size: 12px 8px;
+    }
+    .sp-input::placeholder,
+    .sp-textarea::placeholder { color: var(--dim); }
+    .sp-input:focus,
+    .sp-textarea:focus,
+    .sp-select:focus {
+      border-color: rgba(255, 255, 255, 0.4);
+      background-color: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 0 0 3px rgba(59, 73, 228, 0.18);
+    }
+    .sp-input.has-error,
+    .sp-textarea.has-error,
+    .sp-select.has-error {
+      border-color: var(--signal);
+      box-shadow: 0 0 0 3px rgba(251, 55, 50, 0.15);
+    }
+    .sp-field-error {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--signal);
+      letter-spacing: 0.04em;
+      display: none;
+      text-align: center;
+    }
+    .sp-field-error.visible { display: block; }
+    .sp-cta {
+      padding-block: clamp(74px, 15vw, 170px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .sp-cta-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(59,73,228,0.11) 0%, transparent 72%);
+    }
+    .sp-cta-inner { position: relative; z-index: 2; }
+    .sp-submit-row {
+      display: flex;
+      justify-content: center;
+      margin-top: clamp(20px, 2.6vw, 32px);
+    }
+    .sp-cta h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 4.5vw, 3.4rem);
+      line-height: 0.93;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: clamp(14px, 2vw, 24px);
+    }
+    .sp-cta p {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 0.86vw, 13px);
+      line-height: 1.72;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-inline: auto;
+      margin-bottom: clamp(28px, 3.6vw, 48px);
+    }
+    .sp-submit-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65em;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: clamp(11px, 0.88vw, 13px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1.05em 1.8em;
+      border-radius: 999px;
+      border: 1px solid var(--bone);
+      background: var(--bone);
+      color: var(--ink);
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition: color 0.42s var(--e-io), border-color 0.42s var(--e-io), opacity 0.3s;
+      min-width: 140px;
+    }
+    .sp-submit-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--signal);
+      transform: translateY(101%);
+      transition: transform 0.5s var(--e-io);
+    }
+    .sp-submit-btn:hover:not(:disabled) {
+      color: #fff;
+      border-color: var(--signal);
+    }
+    .sp-submit-btn:hover:not(:disabled)::before { transform: translateY(0); }
+    .sp-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .sp-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+      flex-shrink: 0;
+    }
+    .sp-submit-btn.loading .sp-spinner { display: block; }
+    .sp-submit-btn.loading .sp-btn-text { opacity: 0.7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #sp-toast {
+      position: fixed;
+      top: calc(var(--rail) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      z-index: 200;
+      background: var(--panel-2);
+      border: 1px solid var(--line-2);
+      border-radius: 14px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--bone);
+      box-shadow: 0 20px 50px -12px rgba(0,0,0,0.9);
+      transition: transform 0.5s var(--e-out), opacity 0.25s ease, visibility 0.25s;
+      max-width: calc(100vw - 48px);
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #sp-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #sp-toast .sp-toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    #sp-toast.success .sp-toast-dot { background: #22c55e; }
+    #sp-toast.error   .sp-toast-dot { background: var(--signal); }
+    .sp-error-banner {
+      background: rgba(251,55,50,0.1);
+      border: 1px solid rgba(251,55,50,0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #ff7a76;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .sp-error-banner.visible { display: block; }
+    #sp-success {
+      display: none;
+      text-align: center;
+      padding: clamp(40px, 6vw, 72px) 0;
+    }
+
+    #sp-success.show { display: block; }
+
+    .eyebrow::after {
+      top: auto;
+      bottom: -6px;
+    }
+
+    .sp-success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto clamp(16px, 2vw, 24px);
+      font-size: 28px;
+      color: #22c55e;
+      animation: successPop 0.6s var(--e-back) forwards;
+    }
+
+    @keyframes successPop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .sp-success-ref {
+      display: inline-block;
+      margin-top: clamp(16px, 2.2vw, 28px);
+      background: var(--panel);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sp-success-ref strong { color: var(--signal); font-size: 14px; display: block; margin-top: 4px; }
+    [data-sp-rise] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--e-out), transform 0.95s var(--e-out);
+    }
+
+    [data-sp-rise].is-in {
+      opacity: 1;
+      transform: none;
+    }
+    .sp-section:nth-child(odd) [data-sp-rise]  { transition-delay: 0.04s; }
+    .sp-section:nth-child(even) [data-sp-rise] { transition-delay: 0.08s; }
+    @media (max-width: 540px) {
+      .sp-card { border-radius: 16px; padding-inline: 18px; }
+      .sp-tag { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"   aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="sp-toast" role="status" aria-live="polite">
+    <span class="sp-toast-dot"></span>
+    <span id="sp-toast-msg"></span>
+  </div>
+  <header class="hdr" id="hdr">
+    <a href="/" class="mark" aria-label="Indus Technologies — home">
+      <img src="/assets/indus-new-logo.png" alt="Indus Technologies" class="company-logo" />
+    </a>
+    <nav class="navchain" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/#services">Services</a>
+      <a href="/project.html">Projects</a>
+      <a href="/#team">Team</a>
+      <a href="/start-project" class="on">Start a Project</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <i></i><i></i><i></i>
+    </button>
+  </header>
+  <div id="drawer" aria-hidden="true">
+    <a href="/">Home</a>
+    <a href="/#services">Services</a>
+    <a href="/project.html">Projects</a>
+    <a href="/#team">Team</a>
+    <a href="/start-project">Start a Project</a>
+  </div>
+  <main class="sp-wrap" id="top">
+    <section class="sp-hero" aria-labelledby="sp-hero-h1">
+      <div class="sp-hero-glow" aria-hidden="true"></div>
+      <div class="shell">
+        <div class="sp-hero-eyebrow">
+          <span class="eyebrow">Start a Project</span>
+        </div>
+        <h1 class="sp-hero-h1" id="sp-hero-h1" data-mask="">
+          <span>Let's <em> Build </em>.</span>
+        </h1>
+        <div class="sp-hero-body">
+          <p class="mono-sm">
+            From intelligent AI solutions to modern websites and custom software,
+            we're ready to build something meaningful with you.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="sp-form">
+      <div class="shell">
+        <div id="sp-success" role="alert" aria-live="polite">
+          <div class="sp-success-icon" aria-hidden="true">✓</div>
+          <span class="eyebrow" style="display:block;margin-bottom:12px;">Received</span>
+          <h2 class="d-lg" data-mask="" style="text-align:center;margin-bottom:12px;">
+            <span>Thank You for Choosing Indus.</span>
+          </h2>
+          <p class="mono-sm" style="max-width:46ch;margin:12px auto 0;">
+            Your project inquiry has been successfully received. Our team will review your
+            requirements and contact you soon.
+          </p>
+          <div class="sp-success-ref">
+            Inquiry Reference
+            <strong id="sp-ref-id">—</strong>
+          </div>
+          <div style="margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="/" class="btn">← Back to Home</a>
+            <a href="/project.html" class="btn btn--ghost">View Projects</a>
+          </div>
+        </div>
+        <form id="sp-form" novalidate>
+          <div class="sp-error-banner" id="sp-error-banner" role="alert"></div>
+          <div class="sp-cards">
+          <div class="sp-card">
+          <section class="sp-section" aria-labelledby="sec1-title">
+            <div class="sp-section-head" data-sp-rise>
+              <h2 class="sp-section-title" id="sec1-title">What would you like to build?</h2>
+            </div>
+            <div class="sp-fields" data-sp-rise>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="categories-select">Project category <span class="req">*</span></label>
+                <select class="sp-select" id="categories-select" aria-describedby="categories-error">
+                  <option value="">Select an option...</option>
+                  <option value="Website Development">Website Development</option>
+                  <option value="AI &amp; Machine Learning">AI &amp; Machine Learning</option>
+                  <option value="AI-Powered Applications">AI-Powered Applications</option>
+                  <option value="Mobile App Development">Mobile App Development</option>
+                  <option value="Custom Software Development">Custom Software Development</option>
+                  <option value="AI Automation">AI Automation</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="sp-tag-list" id="categories-tags" aria-live="polite"></div>
+                <div class="sp-field-error" id="categories-error">Please select at least one project category.</div>
+              </div>
+            </div>
+          </section>
+          <section class="sp-section" aria-labelledby="sec2-title">
+            <div class="sp-section-head" data-sp-rise>
+              <h2 class="sp-section-title" id="sec2-title">Tell us about your project.</h2>
+            </div>
+            <div class="sp-fields" data-sp-rise>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="projectName">Project Name</label>
+                <input class="sp-input" id="projectName" name="projectName" type="text"
+                  placeholder="e.g. Indus GPT, My E-Commerce Store…" maxlength="200" autocomplete="off" />
+              </div>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="projectIdea">What is your idea?</label>
+                <textarea class="sp-textarea" id="projectIdea" name="projectIdea"
+                  placeholder="Describe your idea in a few sentences…" rows="3" maxlength="3000"></textarea>
+              </div>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="problemDescription">What problem are you trying to solve?</label>
+                <textarea class="sp-textarea" id="problemDescription" name="problemDescription"
+                  placeholder="What pain point or challenge does this address?" rows="3" maxlength="3000"></textarea>
+              </div>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="projectDescription">Describe your project requirements.</label>
+                <textarea class="sp-textarea" id="projectDescription" name="projectDescription"
+                  placeholder="Detailed overview of what you need built…" rows="4" maxlength="5000"></textarea>
+              </div>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="requiredFeatures">What features or functionalities do you need?</label>
+                <textarea class="sp-textarea" id="requiredFeatures" name="requiredFeatures"
+                  placeholder="List features, integrations, or specific requirements…" rows="3" maxlength="3000"></textarea>
+              </div>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="referenceUrl">Reference website or inspiration link <span style="color:var(--dim)">(optional)</span></label>
+                <input class="sp-input" id="referenceUrl" name="referenceUrl" type="url"
+                  placeholder="https://example.com" maxlength="500" autocomplete="off" />
+              </div>
+            </div>
+          </section>
+          <section class="sp-section" aria-labelledby="sec3-title">
+            <div class="sp-section-head" data-sp-rise>
+              <h2 class="sp-section-title" id="sec3-title">What services do you need?</h2>
+            </div>
+            <div class="sp-fields" data-sp-rise>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="services-select">Required services <span class="req">*</span></label>
+                <select class="sp-select" id="services-select" aria-describedby="services-error">
+                  <option value="">Select an option...</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Frontend Development">Frontend Development</option>
+                  <option value="Backend Development">Backend Development</option>
+                  <option value="Full-Stack Development">Full-Stack Development</option>
+                  <option value="AI/ML Development">AI/ML Development</option>
+                  <option value="API Integration">API Integration</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Software Consulting">Software Consulting</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="sp-tag-list" id="services-tags" aria-live="polite"></div>
+                <div class="sp-field-error" id="services-error">Please select at least one service.</div>
+              </div>
+            </div>
+          </section>
+          <section class="sp-section" aria-labelledby="sec4-title">
+            <div class="sp-section-head" data-sp-rise>
+              <h2 class="sp-section-title" id="sec4-title">What is your estimated budget?</h2>
+            </div>
+            <div class="sp-fields" data-sp-rise>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="budget-select">Estimated budget <span class="req">*</span></label>
+                <select class="sp-select" id="budget-select" aria-describedby="budget-error">
+                  <option value="">Select an option...</option>
+                  <option value="Under ₹25,000">Under ₹25,000</option>
+                  <option value="₹25,000 – ₹50,000">₹25,000 – ₹50,000</option>
+                  <option value="₹50,000 – ₹1,00,000">₹50,000 – ₹1,00,000</option>
+                  <option value="₹1,00,000 – ₹5,00,000">₹1,00,000 – ₹5,00,000</option>
+                  <option value="Above ₹5,00,000">Above ₹5,00,000</option>
+                  <option value="Not Decided Yet">Not Decided Yet</option>
+                </select>
+                <div class="sp-field-error" id="budget-error">Please select a budget range.</div>
+              </div>
+            </div>
+          </section>
+          <section class="sp-section" aria-labelledby="sec5-title">
+            <div class="sp-section-head" data-sp-rise>
+              <h2 class="sp-section-title" id="sec5-title">When would you like to start?</h2>
+            </div>
+            <div class="sp-fields" data-sp-rise>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="timeline-select">Start timeline <span class="req">*</span></label>
+                <select class="sp-select" id="timeline-select" aria-describedby="timeline-error">
+                  <option value="">Select an option...</option>
+                  <option value="Immediately">Immediately</option>
+                  <option value="Within 1 Month">Within 1 Month</option>
+                  <option value="1–3 Months">1–3 Months</option>
+                  <option value="3–6 Months">3–6 Months</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+                <div class="sp-field-error" id="timeline-error">Please select a timeline.</div>
+              </div>
+            </div>
+          </section>
+          </div>
+          <div class="sp-card">
+          <section class="sp-section" aria-labelledby="sec6-title">
+            <div class="sp-section-head" data-sp-rise>
+              <h2 class="sp-section-title" id="sec6-title">Let's get to know you.</h2>
+            </div>
+            <div class="sp-fields" data-sp-rise>
+              <div class="sp-field">
+                <label class="sp-label" for="fullName">Full Name <span class="req">*</span></label>
+                <input class="sp-input" id="fullName" name="fullName" type="text"
+                  placeholder="Your full name" maxlength="120" required autocomplete="name" />
+                <span class="sp-field-error" id="fullName-error">Full name is required.</span>
+              </div>
+              <div class="sp-field">
+                <label class="sp-label" for="email">Email Address <span class="req">*</span></label>
+                <input class="sp-input" id="email" name="email" type="email"
+                  placeholder="you@example.com" maxlength="254" required autocomplete="email" />
+                <span class="sp-field-error" id="email-error">Please enter a valid email address.</span>
+              </div>
+              <div class="sp-field">
+                <label class="sp-label" for="phone">Phone Number <span style="color:var(--dim)">(optional)</span></label>
+                <input class="sp-input" id="phone" name="phone" type="tel"
+                  placeholder="+91 98765 43210" maxlength="30" autocomplete="tel" />
+              </div>
+              <div class="sp-field">
+                <label class="sp-label" for="company">Company / Organization <span style="color:var(--dim)">(optional)</span></label>
+                <input class="sp-input" id="company" name="company" type="text"
+                  placeholder="Your company name" maxlength="120" autocomplete="organization" />
+              </div>
+              <div class="sp-field sp-field--full">
+                <label class="sp-label" for="clientWebsite">Your Website <span style="color:var(--dim)">(optional)</span></label>
+                <input class="sp-input" id="clientWebsite" name="clientWebsite" type="url"
+                  placeholder="https://yourwebsite.com" maxlength="500" autocomplete="url" />
+              </div>
+            </div>
+          </section>
+          </div>
+          </div>
+          <div class="sp-submit-row" data-sp-submit-row>
+          <button type="submit" class="sp-submit-btn" data-sp-submit form="sp-form">
+            <span class="sp-spinner" aria-hidden="true"></span>
+            <span class="sp-btn-text">Submit Project Request</span>
+          </button>
+        </div>
+          <section class="sp-cta" aria-labelledby="sp-cta-title">
+            <div class="sp-cta-glow" aria-hidden="true"></div>
+            <div class="sp-cta-inner">
+              <span class="eyebrow" style="margin-bottom:clamp(16px,2.2vw,28px);display:block;">Ready</span>
+              <h2 id="sp-cta-title">Ready to Bring Your<br>Idea to Life?</h2>
+              <p>
+                Share your project details with us. Let's discuss your goals
+                and explore the possibilities together.
+              </p>
+              <button type="button" class="sp-submit-btn" data-sp-scroll-to-form>
+                <span class="sp-spinner" aria-hidden="true"></span>
+                <span class="sp-btn-text">Fill Form</span>
+              </button>
+            </div>
+          </section>
+        </form>
+      </div>
+    </div>
+    <footer>
+      <div class="marquee" aria-hidden="true">
+        <ul>
+          <li>
+            AI &amp; Machine Learning <em>✱</em> Custom Software Development <em>✱</em>
+            Full-Stack Web Applications <em>✱</em> API Development <em>✱</em>
+            Cloud Solutions <em>✱</em> Intelligent Automation <em>✱</em>
+          </li>
+        </ul>
+      </div>
+      <div class="shell py-8 md:py-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+          <div class="fcol col-span-2 md:col-span-1" style="grid-column:span 2 / span 2">
+            <p class="mono-sm max-w-xs">
+              Indus Technologies is a software development company based in Lucknow, U.P., India.
+              <br>We build high-performance mobile applications, robust web-applications and AI Solutions.
+            </p>
+          </div>
+          <div class="fcol">
+            <h5>Development</h5>
+            <a href="/#services">Services Offered</a>
+            <a href="/#process">How we work</a>
+            <a href="/#team">Development Team</a>
+            <a href="/#pricing">Types Of Services</a>
+          </div>
+          <div class="fcol">
+            <h5>Work</h5>
+            <a href="/project.html">Projects</a>
+            <a href="/#faq">Questions</a>
+            <a href="/start-project">Start a Project</a>
+          </div>
+          <div class="fcol">
+            <h5>Social Media</h5>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-4 flex-wrap mt-16 pt-6 border-t border-line">
+          <p class="mono-xs">© 2026 Indus Technologies Inc. All rights reserved.</p>
+          <p class="mono-xs">Lucknow, U.P., India <span id="clock2">00:00:00</span></p>
+          <button class="totop" id="toTop" aria-label="Back to top">↑</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script>
+  'use strict';
+  const API_BASE = window.__API_BASE__ || ''; 
+  const CATEGORIES = [
+    'Website Development',
+    'AI & Machine Learning',
+    'AI-Powered Applications',
+    'Mobile App Development',
+    'Custom Software Development',
+    'AI Automation',
+    'UI/UX Design',
+    'Other',
+  ];
+
+  const SERVICES = [
+    'Web Development',
+    'Frontend Development',
+    'Backend Development',
+    'Full-Stack Development',
+    'AI/ML Development',
+    'API Integration',
+    'UI/UX Design',
+    'Software Consulting',
+    'Other',
+  ];
+
+  const BUDGETS = [
+    'Under ₹25,000',
+    '₹25,000 – ₹50,000',
+    '₹50,000 – ₹1,00,000',
+    '₹1,00,000 – ₹5,00,000',
+    'Above ₹5,00,000',
+    'Not Decided Yet',
+  ];
+
+  const TIMELINES = [
+    'Immediately',
+    'Within 1 Month',
+    '1–3 Months',
+    '3–6 Months',
+    'Flexible',
+  ];
+
+  const state = {
+    projectCategories: new Set(),
+    servicesRequired:  new Set(),
+    estimatedBudget:   '',
+    projectTimeline:   '',
+    submitting:        false,
+  };
+
+  function clearSelectError(selectId) {
+    const errEl = document.getElementById(`${selectId.replace('-select', '')}-error`);
+    if (errEl) errEl.classList.remove('visible');
+  }
+
+  function renderTags(tagListId, items, stateKey) {
+    const list = document.getElementById(tagListId);
+    if (!list) return;
+
+    list.replaceChildren();
+    const selected = state[stateKey];
+
+    items.filter((label) => selected.has(label)).forEach((label) => {
+      const tag = document.createElement('span');
+      tag.className = 'sp-tag';
+
+      const text = document.createElement('span');
+      text.textContent = label;
+      tag.appendChild(text);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'sp-tag-remove';
+      remove.setAttribute('aria-label', `Remove ${label}`);
+      remove.textContent = '×';
+      remove.addEventListener('click', () => {
+        selected.delete(label);
+        renderTags(tagListId, items, stateKey);
+        clearSelectError(tagListId.replace('-tags', '-select'));
+      });
+
+      tag.appendChild(remove);
+      list.appendChild(tag);
+    });
+  }
+
+  function setupSelect(selectId, items, stateKey, multiSelect) {
+    const select = document.getElementById(selectId);
+    if (!select) return;
+
+    if (!multiSelect && state[stateKey]) {
+      select.value = state[stateKey];
+    }
+
+    select.addEventListener('change', () => {
+      const value = select.value;
+      if (!value) return;
+
+      if (multiSelect) {
+        state[stateKey].add(value);
+        select.value = '';
+        renderTags(`${selectId.replace('-select', '')}-tags`, items, stateKey);
+      } else {
+        state[stateKey] = value;
+      }
+      clearSelectError(selectId);
+    });
+  }
+
+  setupSelect('categories-select', CATEGORIES, 'projectCategories', true);
+  setupSelect('services-select',   SERVICES,   'servicesRequired',  true);
+  setupSelect('budget-select',     BUDGETS,    'estimatedBudget',   false);
+  setupSelect('timeline-select',   TIMELINES,  'projectTimeline',   false);
+  let toastTimer;
+  function showToast(msg, type = 'success') {
+    const toast   = document.getElementById('sp-toast');
+    const msgEl   = document.getElementById('sp-toast-msg');
+    clearTimeout(toastTimer);
+    toast.className = type;
+    msgEl.textContent = msg;
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+  }
+  function setFieldError(id, msg, show) {
+    const input = document.getElementById(id);
+    const err   = document.getElementById(`${id}-error`);
+    if (input) input.classList.toggle('has-error', show);
+    if (err)   { err.textContent = msg; err.classList.toggle('visible', show); }
+  }
+
+  function clearFieldError(id) { setFieldError(id, '', false); }
+  document.getElementById('fullName')?.addEventListener('blur', () => {
+    const v = document.getElementById('fullName').value.trim();
+    setFieldError('fullName', 'Full name is required.', !v);
+  });
+
+  document.getElementById('email')?.addEventListener('blur', () => {
+    const v = document.getElementById('email').value.trim();
+    const ok = v && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    setFieldError('email', 'Please enter a valid email address.', !ok);
+  });
+  function validate() {
+    const errors = [];
+    if (state.projectCategories.size === 0) {
+      document.getElementById('categories-error').classList.add('visible');
+      errors.push('project category');
+    }
+
+    if (state.servicesRequired.size === 0) {
+      document.getElementById('services-error').classList.add('visible');
+      errors.push('service');
+    }
+
+    if (!state.estimatedBudget) {
+      document.getElementById('budget-error').classList.add('visible');
+      errors.push('budget');
+    }
+
+    if (!state.projectTimeline) {
+      document.getElementById('timeline-error').classList.add('visible');
+      errors.push('timeline');
+    }
+
+    const name  = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if (!name) {
+      setFieldError('fullName', 'Full name is required.', true);
+      errors.push('name');
+    }
+
+    const emailOk = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailOk) {
+      setFieldError('email', 'Please enter a valid email address.', true);
+      errors.push('email');
+    }
+
+    return errors;
+  }
+  function buildPayload() {
+    return {
+      projectCategories: [...state.projectCategories],
+      projectName:        document.getElementById('projectName').value.trim(),
+      projectIdea:        document.getElementById('projectIdea').value.trim(),
+      problemDescription: document.getElementById('problemDescription').value.trim(),
+      projectDescription: document.getElementById('projectDescription').value.trim(),
+      requiredFeatures:   document.getElementById('requiredFeatures').value.trim(),
+      referenceUrl:       document.getElementById('referenceUrl').value.trim(),
+      servicesRequired:  [...state.servicesRequired],
+      estimatedBudget:   state.estimatedBudget,
+      projectTimeline:   state.projectTimeline,
+      fullName:          document.getElementById('fullName').value.trim(),
+      email:             document.getElementById('email').value.trim(),
+      phone:             document.getElementById('phone').value.trim(),
+      company:           document.getElementById('company').value.trim(),
+      clientWebsite:     document.getElementById('clientWebsite').value.trim(),
+    };
+  }
+  function showSuccess(id) {
+    document.getElementById('sp-form').style.display = 'none';
+    document.querySelector('[data-sp-submit-row]').style.display = 'none';
+    const successEl = document.getElementById('sp-success');
+    successEl.classList.add('show');
+    document.getElementById('sp-ref-id').textContent = id || '—';
+    successEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const scrollToFormBtn = document.querySelector('[data-sp-scroll-to-form]');
+  if (scrollToFormBtn) {
+    scrollToFormBtn.addEventListener('click', () => {
+      const target = document.querySelector('.sp-cards') || document.getElementById('sp-form');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  document.getElementById('sp-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (state.submitting) return;
+    const banner = document.getElementById('sp-error-banner');
+    banner.textContent = '';
+    banner.classList.remove('visible');
+    const errors = validate();
+    if (errors.length > 0) {
+      const firstErr = document.querySelector('.sp-field-error.visible, .has-error');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Please fix the highlighted fields before submitting.', 'error');
+      return;
+    }
+    state.submitting = true;
+    const submitBtns = document.querySelectorAll('[data-sp-submit]');
+    submitBtns.forEach((btn) => {
+      btn.disabled = true;
+      btn.classList.add('loading');
+      btn.querySelector('.sp-btn-text').textContent = 'Submitting…';
+    });
+    try {
+      const res = await fetch(`${API_BASE}/api/project-inquiries`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(buildPayload()),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        showSuccess(json.inquiryId);
+        showToast('Inquiry submitted successfully!', 'success');
+      } else {
+        const msgs = json.errors?.join('\n') || json.error || 'Submission failed. Please try again.';
+        banner.textContent = msgs;
+        banner.classList.add('visible');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Submission failed. See errors above.', 'error');
+        state.submitting = false;
+        submitBtns.forEach((btn) => {
+          btn.disabled = false;
+          btn.classList.remove('loading');
+          btn.querySelector('.sp-btn-text').textContent = 'Submit Project Request';
+        });
+      }
+    } catch (err) {
+      console.error('[Form] Network error:', err);
+      banner.textContent = 'Network error. Please check your connection and try again.';
+      banner.classList.add('visible');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Network error. Please try again.', 'error');
+      state.submitting = false;
+      submitBtns.forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        btn.querySelector('.sp-btn-text').textContent = 'Submit Project Request';
+      });
+    }
+  });
+  const hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', () => hdr.classList.toggle('stuck', scrollY > 10), { passive: true });
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('drawer');
+  burger.addEventListener('click', () => {
+    const open = burger.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('is-locked', open);
+  });
+  drawer.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('is-locked');
+    })
+  );
+  function tick() {
+    const el = document.getElementById('clock2');
+    if (el) el.textContent = new Date().toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata' });
+  }
+  tick(); setInterval(tick, 1000);
+  document.getElementById('toTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('[data-sp-rise], [data-mask], .eyebrow').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

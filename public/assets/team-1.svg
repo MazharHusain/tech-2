@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680">
+  <defs>
+    <radialGradient id="pbg_team1svg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#1c6fb8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1f1f23"/>
+    </radialGradient>
+    <radialGradient id="rim_team1svg" cx="75%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#5fd8ff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#5fd8ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pgrain_team1svg">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="600" height="680" fill="#1f1f23"/>
+  <rect width="600" height="680" fill="url(#pbg_team1svg)"/>
+  <rect width="600" height="680" fill="url(#rim_team1svg)"/>
+  <path d="M 155.1 506.29999999999995 C 127.5 209.59999999999997, 203.4 126.79999999999998, 300 129.55999999999997 C 396.6 126.79999999999998, 472.5 209.59999999999997, 444.9 506.29999999999995 Z" fill="#6e4226"/>
+  <path d="M 36 693.6 C 72 537.2, 192 469.2, 300 469.2 C 408.00000000000006 469.2, 528 537.2, 564 693.6 Z" fill="#fb3732"/>
+  <rect x="255" y="364.15999999999997" width="90" height="149.6" rx="30" fill="#6f4429"/>
+  <ellipse cx="182.7" cy="303.44" rx="17.94" ry="27.6" fill="#6f4429"/>
+  <ellipse cx="417.3" cy="303.44" rx="17.94" ry="27.6" fill="#6f4429"/>
+  <ellipse cx="300" cy="292.4" rx="118.67999999999999" ry="144.9" fill="#6f4429"/>
+  <path d="M 175.8 264.79999999999995 Q 300 161.29999999999998 424.2 264.79999999999995 Q 300 202.7 175.8 264.79999999999995 Z" fill="#6e4226"/>
+  <ellipse cx="258.6" cy="297.91999999999996" rx="10.35" ry="13.11" fill="#141210" opacity="0.84"/>
+  <ellipse cx="341.4" cy="297.91999999999996" rx="10.35" ry="13.11" fill="#141210" opacity="0.84"/>
+  <path d="M 239.28 264.79999999999995 Q 258.6 252.38 277.92 263.41999999999996" fill="none" stroke="#141210" stroke-width="6.9" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 322.08 263.41999999999996 Q 341.4 252.38 360.72 264.79999999999995" fill="none" stroke="#141210" stroke-width="6.9" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 275.16 350.35999999999996 Q 300 366.91999999999996 324.84 350.35999999999996" fill="none" stroke="#141210" stroke-width="7.175999999999999" stroke-linecap="round" opacity="0.45"/>
+  <rect width="600" height="680" filter="url(#pgrain_team1svg)"/>
+</svg>

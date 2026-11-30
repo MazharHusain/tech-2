@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indus Technologies — Connecting Intelligence </title>
+  <meta name="description" content="Indus Technologies — Providing Software and Enterprise AI integration solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="/app.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/indus-new-logo.png"
+</head>
+
+<body class="home">
+  <div id="loader" aria-hidden="true">
+    <div class="lo-word">
+      <span>Indus Technologies</span>
+      <b>●</b>
+      <span>Lucknow, U.P., India</span>
+    </div>
+    <div class="lo-count" id="loCount">000</div>
+    <div class="lo-side">
+      <p class="mono-xs" style="color: var(--dim)">Loading the Website</p>
+      <p class="mono-xs" id="loLabel" style="color: var(--muted); margin-top: 6px">UI / UX Design</p>
+    </div>
+    <div class="lo-bar"><i id="loBar"></i></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="viewdot" aria-hidden="true">
+    <i></i>
+    <span>View</span>
+  </div>
+  <header class="hdr" id="hdr">
+    <a href="#top" class="mark" aria-label="Indus Technologies — home">
+      <img src="/assets/Indus-new-logo.png" alt="Indus Technologies" class="company-logo"/>
+    </a>
+    <nav class="navchain" aria-label="Primary">
+      <a href="#top" class="on">Home</a>
+      <a href="#services">Services</a>
+      <a href="#works">Projects</a>
+      <a href="#team">Team</a>
+      <a href="#cta">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <i></i>
+      <i></i>
+      <i></i>
+    </button>
+  </header>
+  <div id="drawer" aria-hidden="true">
+    <a href="#top">Home</a>
+    <a href="#services">Services</a>
+    <a href="#works">Projects</a>
+    <a href="#team">Team</a>
+    <a href="#cta">Contact</a>
+  </div>
+  <main id="top">
+    <section id="hero" aria-label="Indus Technologies — Connecting Intelligence">
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-word hw-a">
+          <h1 class="d-mega" data-mask=""><span>Indus</span></h1>
+        </div>
+        <div class="hero-word hw-b">
+          <span class="d-mega" data-mask=""><span>Technologies</span></span>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <div class="collage-in" id="collage">
+            <div class="tile"><img src="/assets/imge11.jpg" alt="Ethereal editorial study with luminous violet smoke"
+                loading="lazy" decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge10.jpg" alt="Futuristic cyan architectural studio art"
+                loading="lazy" decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge9.jpg" alt="Futuristic cobalt high-contrast study" loading="lazy"
+                decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge9.jpeg" alt="Iridescent prism light study" loading="lazy"
+                decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge8.jpeg" alt="Editorial fashion portrait in sculptural red tulle"
+                loading="lazy" decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge7.jpeg" alt="Soft portrait of woman in warm plaster studio"
+                loading="lazy" decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge6.jpeg" alt="Warm amber studio lighting composition" loading="lazy"
+                decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge5.jpeg" alt="Indigo architectural textile study" loading="lazy"
+                decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge4.jpeg" alt="Vibrant signal-red editorial composition"
+                loading="lazy" decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge3.jpeg" alt="Cobalt tech-wear studio form" loading="lazy"
+                decoding="async"/></div>
+            <div class="tile"><img src="/assets/imge1.jpeg" alt="Ethereal editorial study with luminous violet smoke"
+                loading="lazy" decoding="async"/></div>
+          </div>
+        </div>
+        <ul class="hero-list stagger" data-io="">
+          <li>Software Development</li>
+          <li>Enterprise Applications</li>
+          <li>Website Development</li>
+          <li>AI Solutions</li>
+        </ul>
+        <div class="hero-meta stagger" data-io="">
+          <p class="mono-sm" style="color: var(--muted)">Branch Office - Lucknow, U.P., India</p>
+          <p class="mono-sm" style="color: var(--dim)">
+            <span id="clock">00:00:00</span>
+            East
+          </p>
+          <p class="mono-sm" style="color: var(--dim)">Book our Services</p>
+        </div>
+        <div class="hero-dock">
+          <a href="#cta" class="dock" id="heroDock">
+            <span class="bub" id="heroBub">
+              Hey — Want to book our services.
+              <br />
+              Got a brief?
+            </span>
+            <span class="dock-av">
+              <canvas data-art="face" data-seed="31" width="92" height="92"></canvas>
+            </span>
+            <p>
+              Talk to our Sales Team
+          </a>
+        </div>
+      </div>
+      <div class="scrollcue" aria-hidden="true">
+        <i></i>
+        <span>Scroll</span>
+      </div>
+    </section>
+    <section id="services" aria-label="What we do" style="height: 300vh">
+      <div class="cyl-pin">
+        <div class="cyl-intro shell">
+          <p class="mono-md wordwash" id="introCopy">
+            We build high-perfromance mobile applications, robust web-applications and AI Solutions.From Intelligent
+            automated workflows to lightening-fast cloud platforms, We transform complex ideas into secure digital
+            realities.
+          </p>
+        </div>
+        <div class="cyl-wrap">
+          <div class="cyl-side l"><span class="eyebrow">Our Services</span></div>
+          <div class="cyl-side r"><span class="mono-xs">Est. 2026</span></div>
+          <div class="cyl" id="cyl">
+            <div class="cyl-row mid">
+              <span class="cyl-thumb"><canvas data-art="tile" data-seed="2"></canvas></span>
+              <h3>Software Development</h3>
+            </div>
+            <div class="cyl-row">
+              <span class="cyl-thumb"><canvas data-art="tile" data-seed="9"></canvas></span>
+              <h3>Mobile Applications</h3>
+            </div>
+            <div class="cyl-row">
+              <span class="cyl-thumb"><canvas data-art="tile" data-seed="14"></canvas></span>
+              <h3>Web Applications</h3>
+            </div>
+            <div class="cyl-row">
+              <span class="cyl-thumb"><canvas data-art="tile" data-seed="21"></canvas></span>
+              <h3>AI Solutions</h3>
+            </div>
+            <div class="cyl-row">
+              <span class="cyl-thumb"><canvas data-art="tile" data-seed="27"></canvas></span>
+              <h3>UI/UX Design</h3>
+            </div>
+            <div class="cyl-row">
+              <span class="cyl-thumb"><canvas data-art="tile" data-seed="33"></canvas></span>
+              <h3>Cloud Services</h3>
+            </div>
+            <div class="cyl-row">
+              <span class="cyl-thumb"><canvas data-art="tile" data-seed="40"></canvas></span>
+              <h3>LLM Training</h3>
+            </div>
+          </div>
+        </div>
+        <div class="shell" style="padding-bottom: clamp(22px, 4vh, 52px)">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 stagger" data-io="">
+            <div class="box stat">
+              <span class="pips"><i></i></span>
+              <span class="mono-xs">Projects &amp; features</span>
+              <b data-count="46" data-suffix="+">0</b>
+            </div>
+            <div class="box stat">
+              <span class="pips"><i></i><i></i></span>
+              <span class="mono-xs">Active Clients</span>
+              <b data-count="21" data-suffix="+">0</b>
+            </div>
+            <div class="box stat">
+              <span class="pips"><i></i><i></i><i></i></span>
+              <span class="mono-xs">Years in service</span>
+              <b data-count="2" data-suffix=""></b>
+            </div>
+            <div class="box stat">
+              <span class="pips"><i></i><i></i><i></i><i></i></span>
+              <span class="mono-xs">Client rating</span>
+              <b data-count="4.8" data-dec="1">0</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="works" aria-label="Selected work" style="height: 522vh">
+      <div class="stack-pin">
+        <div class="shell" style="position: absolute; top: calc(var(--rail) + 1vh); left: 0; right: 0; z-index: 6">
+          <div class="flex items-end justify-between gap-4 flex-wrap">
+            <span class="eyebrow">Selected work</span>
+          </div>
+        </div>
+        <div class="stack" id="stack">
+          <article class="pcard" data-title="Indus- GPT" data-cat="Multiagent platform" data-yr="2026" data-link="/project.html">
+            <img class="img1" src="/assets/chatbot.jpg" alt="Indus GPT" loading="lazy" decoding="async"/>
+            <span class="yr">2026</span>
+            <span class="tags">
+              <span class="chip">Indus GPT</span>
+              <span class="chip chip--solid">View</span>
+            </span>
+          </article>
+          <article class="pcard" data-title="AI-Custmer Support bot" data-cat="AI-Integrated Customer Support" data-yr="2026" data-link="/project.html">
+            <img class="img2" src="/assets/customer-bot.jpg" alt="AI-Customer Support bot" loading="lazy" decoding="async" />
+            <span class="yr">2026</span>
+            <span class="tags">
+              <span class="chip">AI-Integrated Customer Support</span>
+              <span class="chip chip--solid">View</span>
+            </span>
+          </article>
+          <article class="pcard" data-title="Multi-Vendor Ecommerce" data-cat="Multi-vendor Ecommerce website" data-yr="2026" data-link="/project.html">
+            <img class="img3" src="/assets/multi-ecom.jpg" alt="Multi-Vendor Ecommerce" loading="lazy" decoding="async"/>
+            <span class="yr">2026</span>
+            <span class="tags">
+              <span class="chip">Multi-Vendor Ecommerce</span>
+              <span class="chip chip--solid">View</span>
+            </span>
+          </article>
+          <article class="pcard" data-title="Ridex" data-cat="Ride Booking Platform" data-yr="2026" data-link="/project.html">
+            <img class="img4" src="/assets/ridex.jpg" alt="Ridex — Ride Booking Platform" loading="lazy" decoding="async"/>
+            <span class="yr">2026</span>
+            <span class="tags">
+              <span class="chip">Ridex-Ride booking platform</span>
+              <span class="chip chip--solid">View</span>
+            </span>
+          </article>
+        </div>
+        <div class="works-rail">
+          <div class="idx">
+            <span id="wIdx">01</span>
+            <em>/04</em>
+          </div>
+          <div class="works-prog">
+            <i id="wProg"></i>
+          </div>
+          <div class="mono-xs" style="text-align: right" id="wName">Indus- GPT</div>
+        </div>
+      </div>
+    </section>
+    <section id="glword" aria-label="Atelier">
+      <div class="gl-pin">
+        <canvas id="glcanvas" aria-hidden="true"></canvas>
+        <p class="sr-only">Indus</p>
+        <div class="gl-cap">
+          <p class="mono-md wordwash" id="glCopy">
+            Next-Generation Intelligent Apps, Scalable Web Platforms & Custom AI Solutions.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="process" aria-label="How we work">
+      <div class="hz-pin">
+        <div class="hz-head">
+          <div>
+            <span class="eyebrow">How we build</span>
+            <h2 class="d-lg mt-4" data-mask="">
+              <span>
+                From idea
+                <br />
+                to impact
+              </span>
+            </h2>
+          </div>
+          <p class="mono-sm max-w-sm" style="text-align: right">
+            We turn complex challenges into reliable digital products — built to scale.
+          </p>
+        </div>
+        <div class="hz-track" id="hzTrack">
+          <article class="phase">
+            <span class="num">01 — Discover </span>
+            <h4>Understand the problem</h4>
+            <div class="bar"><i></i></div>
+            <ul>
+              <li>Requirements &amp; Reasearch</li>
+              <li>Product Strategy</li>
+              <li>Technical Roadmap</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <span class="num">02 — Architect</span>
+            <h4>Plan the right foundation</h4>
+            <div class="bar"><i></i></div>
+            <ul>
+              <li>System Architecture</li>
+              <li>UX &amp; data flows</li>
+              <li>Technology Selection</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <span class="num">03 — Devlop</span>
+            <h4>Build Intelligent Experiences</h4>
+            <div class="bar"><i></i></div>
+            <ul>
+              <li>AI &amp; Machine Learning</li>
+              <li>Web apps &amp; APIs</li>
+              <li>Automation</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <span class="num">04 — Deploy</span>
+            <h4>Launch</h4>
+            <div class="bar"><i></i></div>
+            <ul>
+              <li>Cloud Hosting &amp; DevOps</li>
+              <li>Integrations &amp; Security</li>
+              <li>Performance testing</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <span class="num">05 — Maintenence</span>
+            <h4>Keep getting better</h4>
+            <div class="bar"><i></i></div>
+            <ul>
+              <li>Monitoring &amp; Updates</li>
+              <li>Optimization</li>
+              <li>Ongoing support</li>
+            </ul>
+          </article>
+        </div>
+        <div class="hz-prog"><i id="hzProg"></i></div>
+      </div>
+    </section>
+    <section id="team" class="sec" aria-label="The people">
+      <div class="shell text-center mb-12" data-io="">
+        <span class="eyebrow">The people</span>
+        <h2 class="d-lg mt-4" data-mask="">
+          <span>Three of us.</span>
+        </h2>
+        <p class="mono-sm mt-5 max-w-xl mx-auto">
+          The core team behind the execution of every project.
+        </p>
+      </div>
+      <div class="arc" id="arc">
+        <div class="arc-in" id="arcIn">
+          <article class="tcard">
+            <span class="ph"><img src="/assets/Mazhar.jpeg" alt="Mazhar Husain"
+                class="w-full h-full object-cover" /></span>
+            <h4>Mazhar Husain</h4>
+            <p>Co-Founder and Creative Head</p>
+            <span class="chip">LinkedIn</span>
+          </article>
+          <article class="tcard">
+            <span class="ph"><img src="/assets/Arish.jpeg" alt="Arish Gazi" class="w-full h-full object-cover"/></span>
+            <h4>Arish Gazi</h4>
+            <p>Co-Founder and Head of Technology</p>
+            <span class="chip">LinkedIn</span>
+          </article>
+          <article class="tcard">
+            <span class="ph"><img src="/assets/Vishal.jpeg" alt="Vishal Kaushik"
+                class="w-full h-full object-cover" /></span>
+            <h4>Vishal Kaushik</h4>
+            <p>Co-Founder and Operations</p>
+            <span class="chip">LinkedIn</span>
+          </article>          
+        </div>
+        <div class="arc-cursor mono-xs">Drag ← →</div>
+      </div>
+    </section>
+    <section id="pricing" class="sec" aria-label="Engagements">
+      <div class="shell">
+        <div class="flex items-end justify-between gap-6 flex-wrap mb-12" data-io="">
+          <div>
+            <span class="eyebrow">Engagements</span>
+            <h2 class="d-lg mt-4" data-mask=""><span>Three ways to build with Indus </span></h2>
+          </div>
+          <p class="mono-sm max-w-md md:text-right">
+            Flexible engagement models to suit your specific needs.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 stagger" data-io="">
+          <article class="box plan">
+            <div>
+              <h3 class="d-sm">Project Sprint</h3>
+            </div>
+            <ul>
+              <li>AI/ML Prototype Development</li>
+              <li>MVP Devlopment</li>
+              <li>API Devlopment</li>
+              <li>Technical Consultation</li>
+              <li>Fixed Project Scope</li>
+            </ul>
+            <a href="start-project.html" class="btn btn--ghost w-full" style="margin-top: auto">Book Services</a>
+          </article>
+          <article class="box plan feat">
+            <span class="flag">Most chosen</span>
+            <div>
+              <h3 class="d-sm">Dedicated Devlopment</h3>
+            </div>
+            <ul>
+              <li>Dedicated AI/ML Engineers</li>
+              <li>Full-Stack Developers</li>
+              <li>Backend &amp; API Development</li>
+              <li>Cloud &amp; DevOps</li>
+              <li>Continuous Devlopment</li>
+            </ul>
+            <a href="start-project.html" class="btn w-full" style="margin-top: auto">Book Services</a>
+          </article>
+          <article class="box plan">
+            <div>
+              <h3 class="d-sm">Enterprise Solutions</h3>
+            </div>
+            <ul>
+              <li>Custom AI Solutions</li>
+              <li>Enterprise Software Development</li>
+              <li>Intelligent Automation</li>
+              <li>Cloud Infrastructure</li>
+              <li>System Integration</li>
+              <li>Ongoing Maintenance</li>
+            </ul>
+            <a href="start-project.html" class="btn btn--ghost w-full" style="margin-top: auto">Book Services</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="sec sec--tight" aria-label="Questions">
+      <div class="shell">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+          <div data-io="">
+            <span class="eyebrow">Questions</span>
+            <h2 class="d-lg mt-4" data-mask="">
+              <span>
+                Before we
+                <br />
+                build
+              </span>
+            </h2>
+            <p class="mono-sm mt-6">
+              Have a question about AI, Software devlopment or your next digital product ? Our team is here to help you
+              find the right solution.
+            </p>
+            <a href="#cta" class="btn btn--ghost mt-6">Talk to our team</a>
+          </div>
+          <div class="col-span-2 md:col-span-1" style="grid-column: span 2 / span 2" data-io="">
+            <div class="faq">
+              <button aria-expanded="false">
+                <span class="n">01</span>
+                <h4>What services does Indus Technologies provide?</h4>
+                <span class="pm"><i></i><i></i></span>
+              </button>
+              <div class="body">
+                <p>
+                  We specialize in AI & Machine Learning, custom software development, full-stack web applications, API
+                  development, cloud solutions and intelligent automation.
+                </p>
+              </div>
+            </div>
+            <div class="faq">
+              <button aria-expanded="false">
+                <span class="n">02</span>
+                <h4>Can you build custom AI solutions for our business?</h4>
+                <span class="pm"><i></i><i></i></span>
+              </button>
+              <div class="body">
+                <p>
+                  Yes. We can help develop AI-powered applications, machine learning solutions, intelligent automation
+                  and custom AI integrations based on your business requirements.
+              </div>
+            </div>
+            <div class="faq">
+              <button aria-expanded="false">
+                <span class="n">03</span>
+                <h4>Can you work with our existing development team?</h4>
+                <span class="pm"><i></i><i></i></span>
+              </button>
+              <div class="body">
+                <p>
+                  Yes. We can collaborate with your in-house developers, integrate with existing systems and help extend
+                  your current technology capabilities.
+                </p>
+              </div>
+            </div>
+            <div class="faq">
+              <button aria-expanded="false">
+                <span class="n">04</span>
+                <h4> Which technologies do you work with?</h4>
+                <span class="pm"><i></i><i></i></span>
+              </button>
+              <div class="body">
+                <p>
+                  Our technology stack includes modern frontend and backend frameworks, Python, JavaScript, .NET,
+                  databases, APIs, AI/ML frameworks and cloud technologies. The final stack depends on project
+                  requirements.
+                </p>
+              </div>
+            </div>
+            <div class="faq">
+              <button aria-expanded="false">
+                <span class="n">05</span>
+                <h4>Who owns the source code and project deliverables?</h4>
+                <span class="pm"><i></i><i></i></span>
+              </button>
+              <div class="body">
+                <p>
+                  Project ownership, source code access, documentation and intellectual property terms are agreed upon
+                  in the project contract before development begins.
+                </p>
+              </div>
+            </div>
+            <div class="faq">
+              <button aria-expanded="false">
+                <span class="n">06</span>
+                <h4>How do we get started and what does it cost?</h4>
+                <span class="pm"><i></i><i></i></span>
+              </button>
+              <div class="body">
+                <p>
+                  Start by sharing your project requirements with our team. We will discuss the scope, recommend an
+                  approach and provide a customized proposal and estimated cost.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="cta" aria-label="Contact">
+      <div class="ghosts" id="ghosts" aria-hidden="true"></div>
+      <div class="cta-core">
+        <span class="eyebrow">Start</span>
+        <div class="cta-head">
+          <h2>Let’s build it!</h2>
+          <svg class="cta-underline" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M8 27 C 150 8, 300 34, 460 20 S 760 6, 992 24"></path>
+          </svg>
+        </div>
+        <a href="start-project.html" class="dock" id="ctaDock">
+          <span class="bub" id="ctaBub">
+            Tell me the budget.
+            <br />
+            I’ll be honest.
+          </span>
+          <span class="dock-av">
+            <img src="/assets/producer-nils.svg" alt="Nils — Studio Producer" loading="lazy" decoding="async" />
+          </span>
+          <p>
+            Talk to our Sales team
+        </a>
+        <div class="flex flex-col items-center gap-4 mt-4">
+          <span class="magnet">
+            <a href="/start-project" class="btn">Start a project</a>
+          </span>
+          <a href="#cta" class="cta-mail">support@indus.com</a>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="marquee" aria-hidden="true">
+        <ul>
+          <li>
+            AI & Machine Learning <em>✱</em> Custom Software Development <em>✱</em> Full-Stack Web Applications
+            <em>✱</em>
+            API Development <em>✱</em> Cloud Solutions <em>✱</em> Intelligent Automation <em>✱</em>
+          </li>
+        </ul>
+      </div>
+      <div class="shell py-8 md:py-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+          <div class="fcol col-span-2 md:col-span-1" style="grid-column: span 2 / span 2">
+            <p class="mono-sm max-w-xs">
+              Indus Technologies is a software development Company based in Lucknow, U.P., India.
+              <br> We build high-performance mobile applications, robust web-applications and AI Solutions.
+            </p>
+          </div>
+          <div class="fcol">
+            <h5>Development</h5>
+            <a href="#services">Services Offered</a>
+            <a href="#process">How we work</a>
+            <a href="#team">Devlopment Team</a>
+            <a href="#pricing">Types Of Services</a>
+          </div>
+          <div class="fcol">
+            <h5>Work</h5>
+            <a href="#works">Projects</a>
+            <a href="#faq">Questions</a>
+            <a href="start-project.html">Start the project</a>
+          </div>
+          <div class="fcol">
+            <h5>Social Media</h5>
+            <a href="#cta">Instagram</a>
+            <a href="#cta">Twitter</a>
+            <a href="#cta">LinkedIn</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-4 flex-wrap mt-16 pt-6 border-t border-line">
+          <p class="mono-xs">© 2026 Indus Technologies Inc. All rights reserved.</p>
+          <p class="mono-xs">
+            Lucknow, U.P., India
+            <span id="clock2">00:00:00</span>
+          </p>
+          <button class="totop" id="toTop" aria-label="Back to top">↑</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+</body>
+
+</html>

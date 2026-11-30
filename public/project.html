@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Indus Technologies</title>
+  <meta name="description" content="Indus Technologies — Selected Projects & Work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .proj-hero {
+      position: relative;
+      min-height: 52svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: var(--rail);
+      overflow: hidden;
+    }
+    .proj-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(59, 73, 228, 0.13) 0%, transparent 72%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(251, 55, 50, 0.08) 0%, transparent 60%);
+    }
+
+    .proj-hero-content {
+      position: relative;
+      z-index: 2;
+      padding-block: clamp(48px, 7vw, 96px) clamp(36px, 5vw, 72px);
+
+      width: 100%;
+      max-width: 1000px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .proj-hero-label {
+      display: flex;
+      align-items: center;
+      gap: 1.2em;
+      margin-bottom: clamp(16px, 2.4vw, 32px);
+
+      justify-content: center;
+      width: 100%;
+    }
+
+    .proj-hero-label::after {
+      content: none;
+      flex: 1;
+      height: 1px;
+      background: var(--line-2);
+      max-width: 160px;
+    }
+
+    .proj-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8.4vw, 7.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--bone);
+
+      width: 100%;
+      text-align: center;
+    }
+
+    .proj-title em {
+      font-style: normal;
+      color: var(--signal);
+    }
+
+    .proj-hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2em;
+      flex-wrap: wrap;
+      margin-top: clamp(24px, 3.4vw, 48px);
+      padding-top: clamp(16px, 2vw, 28px);
+      border-top: 1px solid var(--line);
+
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.6em;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .proj-hero-meta-item {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.74vw, 11.5px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+    .filter-bar {
+      padding-block: clamp(20px, 2.8vw, 36px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: var(--rail);
+      z-index: 20;
+      background: rgba(20, 20, 20, 0.88);
+      backdrop-filter: blur(12px);
+    }
+
+    .filter-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5em;
+      flex-wrap: wrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 0.5em;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.74vw, 11.5px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55em 1.1em;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: color 0.3s, border-color 0.3s, background 0.3s;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      color: var(--bone);
+      border-color: var(--bone);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .filter-chip.active {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    .proj-count {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.72vw, 11px);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+    .projects-section {
+      padding-block: clamp(48px, 7vw, 96px);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 125px;
+      row-gap: 85px;
+      max-width: 1000px;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 860px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+        margin-inline: auto;
+      }
+    }
+    .proj-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 60%), var(--panel);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.45s var(--e-soft), transform 0.55s var(--e-out), box-shadow 0.55s var(--e-out);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proj-card::after {
+      content: '';
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      pointer-events: none;
+    }
+
+    .proj-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-6px);
+      box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.72);
+    }
+
+    .proj-card:hover .proj-card-img img {
+      transform: scale(1.05);
+    }
+
+    .proj-card:hover .proj-card-arrow {
+      transform: translate(3px, -3px);
+    }
+    .proj-card--feat {
+      grid-column: span 1;
+      flex-direction: column;
+    }
+
+    @media (max-width: 860px) {
+      .proj-card--feat {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+    }
+
+    .proj-card-img {
+     position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .proj-card--feat .proj-card-img {
+      aspect-ratio: 21 / 9;
+      width: 100%;
+    }
+
+    .proj-card:not(.proj-card--feat) .proj-card-img {
+      aspect-ratio: 21 / 9;
+    }
+
+    @media (max-width: 860px) {
+      .proj-card--feat .proj-card-img {
+        aspect-ratio: 21 / 9;
+      }
+    }
+
+    .proj-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    transition: transform 0.75s var(--e-out);
+}
+
+    .proj-card-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .proj-card-yr {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 243, 240, 0.7);
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 0.38em 0.9em;
+    }
+
+    .proj-card-body {
+      padding: clamp(14px, 1.4vw, 20px);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0;
+    }
+
+    .proj-card-cat {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.62vw, 10px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 6px;
+    }
+
+    .proj-card-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: var(--bone);
+      margin-bottom: 8px;
+    }
+
+    .proj-card-desc {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.7vw, 11.5px);
+      line-height: 1.65;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 14px;
+    }
+
+    .proj-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1em;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .proj-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .proj-card-tags .chip {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .proj-card-arrow {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line-2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bone);
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: transform 0.4s var(--e-back), border-color 0.35s, background 0.35s;
+    }
+
+    .proj-card:hover .proj-card-arrow {
+      border-color: var(--signal);
+      background: var(--signal);
+    }
+
+    .proj-stats {
+      padding-block: clamp(48px, 6vw, 80px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: clamp(48px, 7vw, 96px);
+    }
+
+    .proj-cta {
+      padding-block: clamp(72px, 10vw, 140px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-cta-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(59, 73, 228, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .proj-cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow::after {
+      top: auto;
+      bottom: -6px;
+    }
+
+    .proj-cta h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5.6vw, 4.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: clamp(16px, 2.4vw, 28px);
+    }
+
+    .proj-cta p {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 0.9vw, 14px);
+      color: var(--muted);
+      line-height: 1.72;
+      max-width: 42ch;
+      margin-inline: auto;
+      margin-bottom: clamp(28px, 3.6vw, 48px);
+    }
+
+    .proj-cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1em;
+      flex-wrap: wrap;
+    }
+
+    .proj-card {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0);
+      transition: opacity 0.85s var(--e-out), transform 0.95s var(--e-out),
+        border-color 0.45s var(--e-soft), box-shadow 0.55s var(--e-out);
+    }
+
+    .proj-card.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .proj-card:nth-child(1).is-in { transition-delay: 0.04s; }
+    .proj-card:nth-child(2).is-in { transition-delay: 0.1s; }
+    .proj-card:nth-child(3).is-in { transition-delay: 0.16s; }
+    .proj-card:nth-child(4).is-in { transition-delay: 0.22s; }
+
+    .proj-card.is-in:hover {
+      transform: translateY(-6px);
+    }
+
+.img1 {
+    object-position: center 30%;
+    transform: scale(1.2);
+}
+
+.img2 {
+    object-position: center 50%;
+    transform: scale(1);
+}
+
+.img3 {
+    object-position: center 80%;
+    transform: scale(1);
+}
+
+.img4 {
+    object-position: center 50%;
+    transform: scale(1);
+}
+
+  .proj-card-points 
+  {
+
+   list-style: disc;
+   padding-left: 1.2em;
+   margin: 0;
+   font-family: var(--font-mono);
+   font-size: clamp(10px, 0.7vw, 11.5px);
+   color: var(--muted);
+   cursor: default;
+  }
+
+  .proj-card-points li {
+    margin-bottom: 0.4em;
+  }
+
+
+
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="hdr" id="hdr">
+    <a href="/" class="mark" aria-label="Indus Technologies — home">
+      <img src="/assets/Indus-new-logo.png" alt="Indus Technologies" class="company-logo" />
+    </a>
+    <nav class="navchain" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/#services">Services</a>
+      <a href="/project.html" class="on">Projects</a>
+      <a href="/#team">Team</a>
+      <a href="/#cta">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <i></i>
+      <i></i>
+      <i></i>
+    </button>
+  </header>
+  <div id="drawer" aria-hidden="true">
+    <a href="/">Home</a>
+    <a href="/#services">Services</a>
+    <a href="/project.html">Projects</a>
+    <a href="/#team">Team</a>
+    <a href="/#cta">Contact</a>
+  </div>
+  <main id="top">
+    <section class="proj-hero" aria-label="Projects hero">
+      <div class="proj-hero-bg" aria-hidden="true"></div>
+      <div class="shell proj-hero-content">
+        <div class="proj-hero-label">
+          <span class="eyebrow">Selected Work</span>
+        </div>
+        <h1 class="proj-title" data-mask="">
+          <span>P<em>r</em>o<em>j</em>ects</span>
+        </h1>
+        <div class="proj-hero-meta">
+          <p class="mono-sm" style="max-width: 46ch;">
+            From AI-powered platforms to full-stack web applications — Here's what we've built for our clients.
+          </p>
+          <span class="mono-xs" style="color: var(--dim);">Est. 2026 · Lucknow, India</span>
+        </div>
+      </div>
+    </section>
+    <section class="projects-section" aria-label="All Projects">
+      <div class="shell">
+        <div class="projects-grid">
+          <a class="proj-card proj-card--feat" href="https://indusgpt-ai.vercel.app/" target="_blank" rel="noopener" data-cat="ai" aria-label="Indus GPT — View project">
+            <div class="proj-card-img">
+              <img src="/assets/chatbot.jpg" alt="Indus GPT — Multiagent AI platform" loading="lazy" decoding="async"/>
+              <div class="proj-card-img-overlay"></div>
+            </div>
+            <div class="proj-card-body">
+              <span class="proj-card-cat">AI Solutions</span>
+              <h2 class="proj-card-title">Indus&nbsp;GPT</h2>
+              <p class="proj-card-desc">
+                A powerful multiagent AI platform built for intelligent conversations, automation workflows, and
+                enterprise-grade knowledge management. Powered by cutting-edge LLMs and custom RAG pipelines.
+              </p>
+              <div class="proj-card-footer">
+                <ul class="proj-card-tags">
+                  <li class="chip">AI / LLM</li>
+                  <li class="chip">Multiagent</li>
+                  <li class="chip">RAG</li>
+                </ul>
+                <span class="proj-card-arrow" aria-hidden="true">Live</span>
+              </div>
+            </div>
+          </a>
+          <a class="proj-card" href="https://support-ai-kohl.vercel.app" data-cat="ai" aria-label="AI Customer Support Bot — View project">
+            <div class="proj-card-img">
+              <img src="/assets/customer-bot.jpg" alt="AI Customer Support Bot" loading="lazy" decoding="async"/>
+              <div class="proj-card-img-overlay"></div>
+            </div>
+            <div class="proj-card-body">
+              <span class="proj-card-cat">AI-Integrated Customer Support</span>
+              <h2 class="proj-card-title">AI Customer Support Bot</h2>
+              <p class="proj-card-desc">
+                An intelligent, always-on customer support solution that resolves queries in real time — integrated
+                directly into existing business workflows with seamless CRM connectivity.
+              </p>
+              <div class="proj-card-footer">
+                <ul class="proj-card-tags">
+                  <li class="chip">AI</li>
+                  <li class="chip">CRM</li>
+                  <li class="chip">Automation</li>
+                </ul>
+                <span class="proj-card-arrow" aria-hidden="true">Live</span>
+              </div>
+            </div>
+          </a>
+          <a class="proj-card" href="https://multicart-ecom.vercel.app" data-cat="ecommerce web" aria-label="Multi-Vendor Ecommerce — View project">
+            <div class="proj-card-img">
+              <img src="/assets/multi-ecom.jpg" alt="Multi-Vendor Ecommerce Platform" loading="lazy" decoding="async" />
+              <div class="proj-card-img-overlay"></div>
+            </div>
+            <div class="proj-card-body">
+              <span class="proj-card-cat">Multi-Vendor E-Commerce</span>
+              <h2 class="proj-card-title">Multi-Vendor Ecommerce</h2>
+              <p class="proj-card-desc">
+                A scalable multi-vendor ecommerce platform supporting hundreds of sellers, with real-time inventory,
+                dynamic storefronts, and a unified payment gateway.
+              </p>
+              <div class="proj-card-footer">
+                <ul class="proj-card-tags">
+                  <li class="chip">Web App</li>
+                  <li class="chip">E-commerce</li>
+                  <li class="chip">Payments</li>
+                </ul>
+                <span class="proj-card-arrow" aria-hidden="true">Live</span>
+              </div>
+            </div>
+          </a>
+          <a class="proj-card" href="https://3-rydex-taupe.vercel.app" data-cat="mobile web" aria-label="Ridex — View project">
+            <div class="proj-card-img">
+              <img src="/assets/ridex.jpg" alt="Ridex — Ride Booking Platform" loading="lazy" decoding="async" />
+              <div class="proj-card-img-overlay"></div>
+            </div>
+            <div class="proj-card-body">
+              <span class="proj-card-cat">Ride Booking Platform</span>
+              <h2 class="proj-card-title">Ridex</h2>
+              <p class="proj-card-desc">
+                A next-generation ride booking platform with real-time driver tracking, smart matching algorithms,
+                in-app payments, and an intuitive passenger and driver app experience.
+              </p>
+              <div class="proj-card-footer">
+                <ul class="proj-card-tags">
+                  <li class="chip">Mobile</li>
+                  <li class="chip">Real-time</li>
+                  <li class="chip">Maps</li>
+                </ul>
+                <span class="proj-card-arrow" aria-hidden="true">Live</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="proj-cta" id="cta" aria-label="Start a project">
+      <div class="proj-cta-bg" aria-hidden="true"></div>
+      <div class="shell proj-cta-content">
+        <span class="eyebrow" style="margin-bottom: clamp(16px, 2.4vw, 28px); display: block;">Start</span>
+        <h2>Let's build it!</h2>
+        <p>
+          Have a project in mind? Our team is ready to turn your ideas into high-performance digital products.
+        </p>
+        <div class="proj-cta-actions">
+          <a href="/start-project.html" class="btn">Start a project</a>
+          <a href="/start-project.html" class="btn btn--ghost">Talk to our team</a>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="marquee" aria-hidden="true">
+        <ul>
+          <li>
+            AI &amp; Machine Learning <em>✱</em> Custom Software Development <em>✱</em> Full-Stack Web Applications
+            <em>✱</em>
+            API Development <em>✱</em> Cloud Solutions <em>✱</em> Intelligent Automation <em>✱</em>
+          </li>
+        </ul>
+      </div>
+      <div class="shell py-8 md:py-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+          <div class="fcol col-span-2 md:col-span-1" style="grid-column: span 2 / span 2">
+            <p class="mono-sm max-w-xs">
+              Indus Technologies is a software development Company based in Lucknow, U.P., India.
+              <br>We build high-performance mobile applications, robust web-applications and AI Solutions.
+            </p>
+          </div>
+          <div class="fcol">
+            <h5>Development</h5>
+            <a href="/#services">Services Offered</a>
+            <a href="/#process">How we work</a>
+            <a href="/#team">Development Team</a>
+            <a href="/#pricing">Types Of Services</a>
+          </div>
+          <div class="fcol">
+            <h5>Work</h5>
+            <a href="/project.html">Projects</a>
+            <a href="/#faq">Questions</a>
+            <a href="/#cta">Start the project</a>
+          </div>
+          <div class="fcol">
+            <h5>Social Media</h5>
+            <a href="/#cta">Instagram</a>
+            <a href="/#cta">Twitter</a>
+            <a href="/#cta">LinkedIn</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-4 flex-wrap mt-16 pt-6 border-t border-line">
+          <p class="mono-xs">© 2026 Indus Technologies Inc. All rights reserved.</p>
+          <p class="mono-xs">
+            Lucknow, U.P., India
+            <span id="clock2">00:00:00</span>
+          </p>
+          <button class="totop" id="toTop" aria-label="Back to top">↑</button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+  <script>
+    function tick() {
+      const now = new Date();
+      const t = now.toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata' });
+      const el = document.getElementById('clock2');
+      if (el) el.textContent = t;
+    }
+    tick();
+    setInterval(tick, 1000);
+    const hdr = document.getElementById('hdr');
+    const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const burger = document.getElementById('burger');
+    const drawer = document.getElementById('drawer');
+    burger.addEventListener('click', () => {
+      const open = burger.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      document.body.classList.toggle('is-locked', open);
+    });
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('is-locked');
+      });
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.proj-card, .stagger, [data-io], [data-mask]').forEach(el => io.observe(el));
+    const ioEyebrow = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.eyebrow').forEach(el => ioEyebrow.observe(el));
+    const ioMask = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-mask]').forEach(el => ioMask.observe(el));
+    const ioStat = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseFloat(el.dataset.count);
+        const dec = parseInt(el.dataset.dec || '0');
+        const suffix = el.dataset.suffix || '';
+        const dur = 1400;
+        const start = performance.now();
+        const from = 0;
+        const raf = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          const val = from + (target - from) * ease;
+          el.textContent = (dec ? val.toFixed(dec) : Math.round(val)) + suffix;
+          if (p < 1) requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+        ioStat.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-count]').forEach(el => ioStat.observe(el));
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.proj-card');
+    const countEl = document.querySelector('.proj-count');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        let visible = 0;
+        cards.forEach(card => {
+          const cats = (card.dataset.cat || '').split(' ');
+          const show = filter === 'all' || cats.includes(filter);
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        const n = String(visible).padStart(2, '0');
+        if (countEl) countEl.textContent = `${n} Project${visible !== 1 ? 's' : ''}`;
+      });
+    });
+    const toTop = document.getElementById('toTop');
+    if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>

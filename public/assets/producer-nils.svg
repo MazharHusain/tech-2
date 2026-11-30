@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="pbg_producernilssvg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#c9741f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#241e1d"/>
+    </radialGradient>
+    <radialGradient id="rim_producernilssvg" cx="75%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ffc93c" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffc93c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pgrain_producernilssvg">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="320" height="320" fill="#241e1d"/>
+  <rect width="320" height="320" fill="url(#pbg_producernilssvg)"/>
+  <rect width="320" height="320" fill="url(#rim_producernilssvg)"/>
+  <circle cx="217.40800000000002" cy="156" r="27.968000000000004" fill="#8e8e96"/>
+  <path d="M 19.2 326.4 C 38.4 252.8, 102.4 220.79999999999998, 160 220.79999999999998 C 217.60000000000002 220.79999999999998, 281.6 252.8, 300.79999999999995 326.4 Z" fill="#2f8f6b"/>
+  <rect x="136" y="175.872" width="48" height="70.4" rx="16" fill="#d9a07a"/>
+  <ellipse cx="97.44" cy="143.488" rx="9.568000000000001" ry="14.720000000000002" fill="#d9a07a"/>
+  <ellipse cx="222.56" cy="143.488" rx="9.568000000000001" ry="14.720000000000002" fill="#d9a07a"/>
+  <ellipse cx="160" cy="137.6" rx="63.29600000000001" ry="77.28000000000002" fill="#d9a07a"/>
+  <ellipse cx="160" cy="114.04799999999999" rx="66.24000000000001" ry="48.57600000000001" fill="#8e8e96"/>
+  <ellipse cx="137.92" cy="140.54399999999998" rx="5.5200000000000005" ry="6.992000000000001" fill="#141210" opacity="0.84"/>
+  <ellipse cx="182.08" cy="140.54399999999998" rx="5.5200000000000005" ry="6.992000000000001" fill="#141210" opacity="0.84"/>
+  <path d="M 127.61599999999999 122.88 Q 137.92 116.256 148.224 122.14399999999999" fill="none" stroke="#141210" stroke-width="3.6800000000000006" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 171.776 122.14399999999999 Q 182.08 116.256 192.38400000000001 122.88" fill="none" stroke="#141210" stroke-width="3.6800000000000006" stroke-linecap="round" opacity="0.58"/>
+  <path d="M 146.752 168.512 Q 160 177.344 173.248 168.512" fill="none" stroke="#141210" stroke-width="3.8272000000000004" stroke-linecap="round" opacity="0.45"/>
+  <rect width="320" height="320" filter="url(#pgrain_producernilssvg)"/>
+</svg>
