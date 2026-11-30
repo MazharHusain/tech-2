@@ -45,6 +45,10 @@ app.use(express.urlencoded({ extended: false, limit: '64kb' }));
 app.use(express.static(PUBLIC_DIR));
 
 // ── API Routes ───────────────────────────────────────────────────────────
+app.use('/api', async (_req, _res, next) => {
+  await connectDB();
+  next();
+});
 app.use('/api/project-inquiries', projectInquiryRoute);
 
 // ── Frontend page routes ──────────────────────────────────────────────────
@@ -72,9 +76,13 @@ app.use((err, _req, res, _next) => {
 });
 
 // ── Boot ──────────────────────────────────────────────────────────────────
-(async () => {
-  await connectDB();
-  app.listen(PORT, () => {
-    console.log(`[Indus] Server running → http://localhost:${PORT}`);
-  });
-})();
+if (require.main === module) {
+  (async () => {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`[Indus] Server running → http://localhost:${PORT}`);
+    });
+  })();
+}
+
+module.exports = app;

@@ -1172,6 +1172,7 @@
     place();
     addEventListener('resize', place);
     host.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button')) return;
       drag = true;
       idle = false;
       host.classList.add('drag');
