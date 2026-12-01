@@ -60,6 +60,7 @@ button {
 html {
   background: var(--ink);
   scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
@@ -69,7 +70,7 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.is-locked {
@@ -110,27 +111,39 @@ body.is-locked {
 .d-mega {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.4rem, 13.2vw, 11.5rem);
-  line-height: 0.82;
+  font-size: clamp(2.5rem, 10vw, 8rem);
+  line-height: 0.85;
   letter-spacing: -0.045em;
   text-transform: uppercase;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .d-xl {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 7.6vw, 6rem);
-  line-height: 0.9;
+  font-size: clamp(1.8rem, 6vw, 4.5rem);
+  line-height: 0.92;
   letter-spacing: -0.04em;
   text-transform: uppercase;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .d-lg {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
-  line-height: 0.98;
+  font-size: clamp(1.5rem, 3.8vw, 2.8rem);
+  line-height: 1.02;
   letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .d-md {
@@ -178,15 +191,18 @@ body.is-locked {
   max-width: 1560px;
   margin-inline: auto;
   padding-inline: var(--gut);
+  overflow-x: clip;
 }
 
 .sec {
   position: relative;
   padding-block: clamp(84px, 11vw, 168px);
+  overflow-x: clip;
 }
 
 .sec--tight {
   padding-block: clamp(56px, 7vw, 104px);
+  overflow-x: clip;
 }
 
 .eyebrow {
@@ -660,6 +676,7 @@ body.home .eyebrow::after {
   flex-direction: column;
   background: rgba(20, 20, 20, 0.6);
   cursor: pointer;
+  margin-left: auto;
 }
 
 .burger i {
@@ -800,11 +817,85 @@ body.home .eyebrow::after {
 
 @media (max-width: 640px) {
   .hw-a {
-    top: 2vh;
+    top: 4vh;
+    left: 16px;
   }
 
   .hw-b {
-    bottom: 2vh;
+    bottom: 4vh;
+    right: 16px;
+  }
+
+  .hero-word .d-mega {
+    font-size: clamp(1.75rem, 8.2vw, 2.8rem);
+    max-width: calc(100vw - 32px);
+  }
+
+  .d-mega {
+    font-size: clamp(1.85rem, 8.2vw, 6rem);
+  }
+
+  .d-xl {
+    font-size: clamp(1.45rem, 5vw, 3.5rem);
+  }
+
+  .d-lg {
+    font-size: clamp(1.2rem, 3.8vw, 2.2rem);
+  }
+
+  .collage-in {
+    width: min(88vw, 340px);
+  }
+
+  .cyl {
+    width: 100%;
+  }
+
+  .cyl-row {
+    gap: 8px;
+    padding-inline: 12px;
+    box-sizing: border-box;
+  }
+
+  .cyl-row h3 {
+    font-size: clamp(0.95rem, 4.3vw, 1.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  .cyl-thumb {
+    width: clamp(22px, 6vw, 32px);
+    border-radius: 7px;
+  }
+
+  #services .stat {
+    min-height: 110px;
+    padding: 14px;
+  }
+
+  .stat b {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+
+  .cta-head h2 {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+  }
+
+  #ctaDock {
+    margin-top: 28px;
+  }
+
+  .company-logo {
+    height: 40px;
+  }
+
+  .hdr {
+    gap: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #drawer {
+    padding-inline: 20px;
   }
 }
 
@@ -1009,20 +1100,27 @@ body.home .eyebrow::after {
 
 .dock .bub {
   position: absolute;
-  left: -42%;
-  bottom: 78%;
+  right: 0;
+  left: auto;
+  bottom: calc(100% + 10px);
   background: var(--signal);
   color: #fff;
-  border-radius: 9px 9px 9px 2px;
+  border-radius: 9px 9px 2px 9px;
   padding: 0.55em 0.8em;
   font-family: var(--font-mono);
-  font-size: clamp(9px, 0.68vw, 10.5px);
+  font-size: clamp(9.5px, 0.68vw, 11px);
   line-height: 1.42;
-  white-space: nowrap;
-  transform-origin: bottom left;
+  white-space: normal;
+  text-align: left;
+  width: max-content;
+  max-width: min(250px, calc(100vw - 32px));
+  transform-origin: bottom right;
   transform: scale(0.6) translateY(8px);
   opacity: 0;
   transition: transform 0.55s var(--e-back), opacity 0.35s ease;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  z-index: 6;
 }
 
 .dock .bub.show {
@@ -1033,12 +1131,13 @@ body.home .eyebrow::after {
 .dock .bub::after {
   content: "";
   position: absolute;
-  left: 2px;
+  right: 18px;
+  left: auto;
   top: 100%;
   border: 6px solid transparent;
   border-top-color: var(--signal);
-  border-right-width: 9px;
-  border-left-width: 0;
+  border-left-width: 9px;
+  border-right-width: 0;
 }
 
 .hero-dock {
@@ -1046,6 +1145,58 @@ body.home .eyebrow::after {
   right: calc(var(--gut) + 2vw);
   bottom: 26%;
   z-index: 5;
+}
+
+/* Floating dock container */
+.floating-dock-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.floating-dock-container .dock {
+  pointer-events: auto;
+}
+
+.floating-dock-container .dock .bub {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  left: auto;
+  transform-origin: bottom right;
+  white-space: normal;
+  text-align: left;
+  width: max-content;
+  max-width: min(250px, calc(100vw - 32px));
+  padding: 0.5em 0.75em;
+}
+
+@media (max-width: 640px) {
+  .floating-dock-container {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .floating-dock-container .dock {
+    padding: 0.42em 0.8em 0.42em 0.42em;
+    gap: 0.55em;
+  }
+
+  .floating-dock-container .dock-av {
+    width: 38px;
+    height: 38px;
+  }
+
+  .floating-dock-container .dock .bub {
+    max-width: min(210px, calc(100vw - 32px));
+    font-size: 10px;
+    padding: 0.48em 0.72em;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1556,6 +1707,8 @@ body.home .eyebrow::after {
   flex-direction: column;
   gap: 14px;
   transition: border-color 0.5s var(--e-soft), background 0.5s var(--e-soft), transform 0.6s var(--e-out);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .phase:hover {
@@ -2055,11 +2208,15 @@ body.home .eyebrow::after {
 .cta-head h2 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.5rem, 10.4vw, 9rem);
-  line-height: 0.9;
+  font-size: clamp(2rem, 8vw, 6.5rem);
+  line-height: 0.92;
   letter-spacing: -0.05em;
   text-transform: uppercase;
   color: var(--bone);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .cta-underline {
@@ -2436,6 +2593,14 @@ footer {
   .marquee ul {
     animation-duration: 18s;
   }
+  
+  .shell {
+    padding-inline: clamp(16px, 4vw, 24px);
+  }
+  
+  .sec, .sec--tight {
+    padding-block: clamp(40px, 6vw, 80px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2550,6 +2715,32 @@ footer {
   width: auto;
   object-fit: contain;
   display: block;
+}
+
+@media (max-width: 640px) {
+  .hdr {
+    gap: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .company-logo {
+    height: 40px;
+  }
+
+  .shell {
+    padding-inline: 16px;
+    max-width: 100%;
+  }
+
+  #process .hz-track {
+    padding-inline: 16px;
+  }
+
+  #process .phase {
+    width: min(82vw, 300px);
+    padding: 18px;
+  }
 }
 
 .pcard{
