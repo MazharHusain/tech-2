@@ -973,9 +973,7 @@
         const r = cv.getBoundingClientRect();
         renderer.setSize(r.width, r.height, false);
         cam.aspect = r.width / r.height;
-        const halfFovRad = (cam.fov * Math.PI) / 360;
-        const fitZ = (PW * 0.56) / (Math.tan(halfFovRad) * Math.max(cam.aspect, 0.45));
-        cam.position.z = Math.max(7.4, fitZ);
+        cam.position.z = r.width < 760 ? 10.6 : 7.4;
         cam.updateProjectionMatrix();
       }
       resize();
