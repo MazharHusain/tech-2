@@ -37,7 +37,13 @@ function validateInquiry(body) {
     errors.push('Please enter a valid email address.');
   }
 
-  data.phone         = cleanStr(body.phone, 30);
+  const rawPhone = cleanStr(body.phone, 30);
+  const phoneDigits = rawPhone.replace(/\D/g, '');
+  data.phone = phoneDigits.length > 10 ? phoneDigits.slice(-10) : phoneDigits;
+  if (!/^[6-9]\d{9}$/.test(data.phone)) {
+    errors.push('Please enter a valid 10-digit Indian mobile number.');
+  }
+
   data.company       = cleanStr(body.company, 120);
   data.clientWebsite = cleanStr(body.clientWebsite, 500);
 

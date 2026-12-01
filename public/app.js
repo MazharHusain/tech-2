@@ -567,7 +567,13 @@
     const a = $('#clock');
     const b = $('#clock2');
     function tick() {
-      const s = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Lisbon', hour12: false });
+      const s = new Date().toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      }).toUpperCase();
       if (a) a.textContent = s;
       if (b) b.textContent = s;
     }

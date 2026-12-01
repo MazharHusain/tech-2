@@ -9,11 +9,12 @@ const router  = express.Router();
 const ProjectInquiry = require('../models/ProjectInquiry');
 const { validateInquiry } = require('../utils/sanitize');
 const { inquiryLimiter }  = require('../middleware/rateLimiter');
-const { getDbState }      = require('../db');
+const { connectDB, getDbState } = require('../db');
 const {
   sendAdminNotification,
   sendClientConfirmation,
 } = require('../services/emailService');
+const { sendEnquirySms } = require('../services/smsService');
 
 const FALLBACK_FILE = path.join(__dirname, '..', '..', 'data', 'project-inquiries.jsonl');
 
@@ -36,22 +37,47 @@ router.post('/', inquiryLimiter, async (req, res) => {
       req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.ip || ''
     ).substring(0, 45);
 
-    // 3. Persist to database (or local fallback when no DB is configured)
-    const dbState = getDbState();
-    if (dbState === 'failed') {
-      return res.status(503).json({
-        success: false,
-        error: 'Database unavailable. Please try again later.',
-      });
+    // 3. Persist to database (or local fallback when DB is unavailable)
+    let dbState = getDbState();
+    if (dbState !== 'connected' && process.env.MONGODB_URI) {
+      await connectDB();
+      dbState = getDbState();
     }
-    const useDb   = dbState === 'connected';
+
     const inquiry = new ProjectInquiry(data);
+    let useDb = dbState === 'connected';
+    let storage = useDb ? 'database' : 'local-file';
+    let storageWarning = '';
 
     if (useDb) {
-      await inquiry.save();
-    } else {
-      // Still enforce schema enums/limits before accepting a fallback record.
-      await inquiry.validate();
+      try {
+        await inquiry.save();
+      } catch (err) {
+        if (err?.name === 'ValidationError') throw err;
+        console.error('[DB] Save failed, falling back to local file:', err.message);
+        useDb = false;
+        storage = 'local-file';
+        storageWarning = 'Saved with local fallback because database was unavailable.';
+      }
+    }
+
+    if (!useDb) {
+      try {
+        await inquiry.validate();
+        const record          = inquiry.toObject();
+        record.createdAt      = inquiry.createdAt || new Date();
+        record.updatedAt      = record.createdAt;
+        record.storage        = 'local-file';
+        if (storageWarning) record.storageWarning = storageWarning;
+        appendFallback(record);
+      } catch (err) {
+        if (err?.name === 'ValidationError') throw err;
+        console.error('[API] Local fallback save failed:', err.message);
+        return res.status(503).json({
+          success: false,
+          error: 'Unable to save inquiry right now. Please try again later.',
+        });
+      }
     }
 
     // 4. Send email notifications (non-blocking — record already accepted)
@@ -75,7 +101,18 @@ router.post('/', inquiryLimiter, async (req, res) => {
       emailErr += `Client: ${err.message}; `;
     }
 
-    // 5. Update email status record
+    // 4b. Send SMS acknowledgement (non-blocking — record already accepted)
+    let smsSent = false;
+    let smsErr = '';
+    try {
+      await sendEnquirySms(inquiry);
+      smsSent = true;
+    } catch (err) {
+      console.error('[SMS] Client acknowledgement failed:', err.message);
+      smsErr = err.message;
+    }
+
+    // 5. Update notification status record
     if (adminSent && clientSent) {
       inquiry.emailNotificationStatus = 'SENT';
     } else if (!adminSent && !clientSent) {
@@ -86,9 +123,19 @@ router.post('/', inquiryLimiter, async (req, res) => {
       inquiry.emailError = emailErr.trim();
     }
 
+    if (!process.env.FAST2SMS_API_KEY) {
+      inquiry.smsNotificationStatus = 'SKIPPED';
+      inquiry.smsError = 'FAST2SMS_API_KEY not configured';
+    } else if (smsSent) {
+      inquiry.smsNotificationStatus = 'SENT';
+    } else {
+      inquiry.smsNotificationStatus = 'FAILED';
+      inquiry.smsError = smsErr;
+    }
+
     if (useDb) {
       await inquiry.save();
-    } else {
+    } else if (storage !== 'local-file') {
       const record          = inquiry.toObject();
       record.createdAt      = inquiry.createdAt || new Date();
       record.updatedAt      = record.createdAt;
@@ -100,9 +147,10 @@ router.post('/', inquiryLimiter, async (req, res) => {
     return res.status(201).json({
       success: true,
       message: 'Project inquiry received. We will contact you shortly.',
-      inquiryId: inquiry._id,
       emailStatus: inquiry.emailNotificationStatus,
-      storage: useDb ? 'database' : 'local-file',
+      smsStatus: inquiry.smsNotificationStatus,
+      storage,
+      ...(storageWarning ? { warning: storageWarning } : {}),
     });
   } catch (err) {
     console.error('[API] /project-inquiries error:', err);

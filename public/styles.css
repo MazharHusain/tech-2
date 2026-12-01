@@ -250,6 +250,11 @@ body.home .eyebrow::after {
   border-color: var(--bone);
 }
 
+.chip--static {
+  cursor: default;
+  pointer-events: none;
+}
+
 .chip--solid {
   background: #000;
   border-color: #000;

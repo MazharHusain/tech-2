@@ -45,6 +45,7 @@ const TIMELINES = [
 
 const INQUIRY_STATUS = ['NEW', 'IN_REVIEW', 'CONTACTED', 'CLOSED'];
 const EMAIL_STATUS   = ['PENDING', 'SENT', 'FAILED', 'PARTIAL'];
+const SMS_STATUS     = ['PENDING', 'SENT', 'FAILED', 'SKIPPED'];
 
 const projectInquirySchema = new mongoose.Schema(
   {
@@ -83,6 +84,8 @@ const projectInquirySchema = new mongoose.Schema(
     inquiryStatus:         { type: String, enum: INQUIRY_STATUS, default: 'NEW' },
     emailNotificationStatus: { type: String, enum: EMAIL_STATUS, default: 'PENDING' },
     emailError:            { type: String, default: '' },
+    smsNotificationStatus: { type: String, enum: SMS_STATUS, default: 'PENDING' },
+    smsError:              { type: String, default: '' },
     submissionIp:          { type: String, default: '' },
   },
   {

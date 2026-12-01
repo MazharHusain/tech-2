@@ -9,17 +9,56 @@ let _transporter = null;
 function getTransporter() {
   if (_transporter) return _transporter;
 
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const port = parseInt(process.env.SMTP_PORT || '587', 10);
+  const secure = process.env.SMTP_SECURE !== undefined
+    ? process.env.SMTP_SECURE === 'true'
+    : port === 465;
+
   _transporter = nodemailer.createTransport({
-    host:   process.env.SMTP_HOST   || 'smtp.gmail.com',
-    port:   parseInt(process.env.SMTP_PORT || '587', 10),
-    secure: process.env.SMTP_SECURE === 'true', // true → 465, false → STARTTLS
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
+    host:   process.env.SMTP_HOST || 'smtp.gmail.com',
+    port,
+    secure,
+    ...(user && pass ? { auth: { user, pass } } : {}),
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
 
   return _transporter;
+}
+
+// HTTPS delivery avoids SMTP egress blocks on Railway/Vercel.
+async function sendViaResend(to, subject, html) {
+  const key  = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  if (!from) throw new Error('EMAIL_FROM env var not set (required with RESEND_API_KEY)');
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ from, to, subject, html }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Resend: ${body.message || body.error || res.status}`);
+}
+
+async function deliver(to, subject, html) {
+  if (process.env.RESEND_API_KEY) {
+    await sendViaResend(to, subject, html);
+    return;
+  }
+  await getTransporter().sendMail({
+    from: process.env.EMAIL_FROM || `"Indus Technologies" <${process.env.SMTP_USER}>`,
+    to,
+    subject,
+    html,
+  });
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────
@@ -43,7 +82,6 @@ function row(label, value) {
 function buildAdminHtml(inquiry) {
   const cats  = (inquiry.projectCategories || []).join(', ') || '—';
   const svcs  = (inquiry.servicesRequired  || []).join(', ') || '—';
-  const id    = inquiry._id ? inquiry._id.toString() : '—';
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:0;background:#141414;font-family:monospace;">
@@ -52,7 +90,7 @@ function buildAdminHtml(inquiry) {
       <table cellpadding="0" cellspacing="0" border="0" width="620" style="background:#1c1c1e;border:1px solid rgba(255,255,255,0.11);border-radius:16px;overflow:hidden;">
         <tr>
           <td style="background:#fb3732;padding:20px 32px;">
-            <p style="margin:0;color:#fff;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;">Indus Technologies</p>
+            <p style="margin:0;color:#fff;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;"><img src="https://tech-2-production.up.railway.app/assets/indus-new-logo.png" width="33" height="28" alt="Indus Technologies" style="height:28px;width:auto;display:inline-block;vertical-align:middle;margin-right:10px;">Indus Technologies</p>
             <h1 style="margin:8px 0 0;color:#fff;font-family:'Archivo',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.02em;">New Project Inquiry</h1>
           </td>
         </tr>
@@ -62,7 +100,6 @@ function buildAdminHtml(inquiry) {
               A new project inquiry has been submitted through the Indus website. Review the details below.
             </p>
             <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid #232326;border-radius:10px;overflow:hidden;">
-              ${row('Inquiry ID',         id)}
               ${row('Submission Date',    formatDate(inquiry.createdAt || new Date()))}
               ${row('Full Name',          inquiry.fullName)}
               ${row('Email',             inquiry.email)}
@@ -102,7 +139,7 @@ function buildClientHtml(inquiry) {
       <table cellpadding="0" cellspacing="0" border="0" width="580" style="background:#1c1c1e;border:1px solid rgba(255,255,255,0.11);border-radius:16px;overflow:hidden;">
         <tr>
           <td style="background:#0d0d0d;padding:24px 36px;border-bottom:1px solid #232326;">
-            <p style="margin:0;color:#fb3732;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;">Indus Technologies</p>
+            <p style="margin:0;color:#FFFFFF;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;"><img src="https://tech-2-production.up.railway.app/assets/indus-new-logo.png" width="33" height="28" alt="Indus Technologies" style="height:28px;width:auto;display:inline-block;vertical-align:middle;margin-right:10px;">Indus Technologies</p>
           </td>
         </tr>
         <tr>
@@ -146,21 +183,11 @@ async function sendAdminNotification(inquiry) {
   const to = process.env.ADMIN_EMAIL;
   if (!to) throw new Error('ADMIN_EMAIL env var not set');
 
-  await getTransporter().sendMail({
-    from: `"Indus Technologies" <${process.env.SMTP_USER}>`,
-    to,
-    subject: `New Project Inquiry – Indus`,
-    html:    buildAdminHtml(inquiry),
-  });
+  await deliver(to, 'New Project Inquiry – Indus', buildAdminHtml(inquiry));
 }
 
 async function sendClientConfirmation(inquiry) {
-  await getTransporter().sendMail({
-    from:    `"Indus Technologies" <${process.env.SMTP_USER}>`,
-    to:      inquiry.email,
-    subject: 'We Received Your Project Inquiry – Indus',
-    html:    buildClientHtml(inquiry),
-  });
+  await deliver(inquiry.email, 'We Received Your Project Inquiry – Indus', buildClientHtml(inquiry));
 }
 
 module.exports = { sendAdminNotification, sendClientConfirmation };
